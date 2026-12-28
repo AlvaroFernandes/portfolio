@@ -91,16 +91,25 @@ const Contact = () => {
         className="mt-10 flex flex-col"
         onSubmit={handleSubmit}
       >
+        {/* Formspree honeypot: bots fill it, people never see it */}
+        <input
+          type="text"
+          name="_gotcha"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <input
           type="email"
-          className="h-14 px-4 rounded-lg border border-black/10 dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 dark:outline-none transition-all"
+          className="h-14 px-4 rounded-lg border border-black/10 dark:bg-white/80 dark:text-gray-950 dark:focus:bg-white dark:outline-none transition-all"
           required
           maxLength={500}
           placeholder="Your email"
           name="senderEmail"
         />
         <textarea
-          className="h-52 my-3 rounded-lg border boder-black/10 p-4  dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 dark:outline-none transition-all"
+          className="h-52 my-3 rounded-lg border border-black/10 p-4  dark:bg-white/80 dark:text-gray-950 dark:focus:bg-white dark:outline-none transition-all"
           placeholder="Your message"
           name="message"
           required

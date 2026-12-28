@@ -15,7 +15,7 @@ const Experience = () => {
   const { theme } = useTheme();
   return (
     <section
-      className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:nb-40"
+      className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:mb-40"
       ref={ref}
       id="experience"
     >

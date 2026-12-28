@@ -26,7 +26,7 @@ const Skills = () => {
   return (
     <section
       ref={ref}
-      className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:nb-40"
+      className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:mb-40"
       id="stack"
     >
       <SectionHeading>My stack</SectionHeading>
