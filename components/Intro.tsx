@@ -27,11 +27,10 @@ const Intro = () => {
             transition={{ type: "tween", duration: 1 }}
           >
             <Image
-              src="/alvaro.jpg"
+              src="/alvaro.webp"
               alt="Alvaro Fernandes"
               width="192"
               height="192"
-              quality="95"
               priority={true}
               className="h-24 w-24 rounded-full border-[0.35rem] border-white shadow-xl"
             />
@@ -45,13 +44,14 @@ const Intro = () => {
         transition={{ type: "spring", duration: 1 }}
       >
         Hi, I&apos;m{" "}
-        <span className="font-bold text-red-800">Alvaro Augusto Fernandes</span>
-        , a <span className="font-bold text-red-800">Full Stack Developer</span>{" "}
-        specialized in{" "}
-        <span className="italic text-red-800">front-end development</span>,
-        creating seamless,{" "}
-        <span className="underline text-red-800">user-friendly</span> web
-        experiences.
+        <span className="font-bold text-red-800 dark:text-red-400">Alvaro Augusto Fernandes</span>
+        , a <span className="font-bold text-red-800 dark:text-red-400">Full Stack Developer</span>{" "}
+        building and running{" "}
+        <span className="italic text-red-800 dark:text-red-400">production software</span> with{" "}
+        <span className="font-bold text-red-800 dark:text-red-400">
+          React, TypeScript and Node.js
+        </span>
+        .
       </motion.h1>
       <motion.div
         className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 px-4 text-base sm:text-lg font-medium"
