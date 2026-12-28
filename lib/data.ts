@@ -1,4 +1,8 @@
 import holDashboardImg from "@/public/holDashboard.png"
+import splitShiftImg from "@/public/splitShift.webp"
+import ipockioImg from "@/public/ipockio.webp"
+import tradieOneImg from "@/public/tradieOne.webp"
+import jobHuntTrackerImg from "@/public/jobHuntTracker.webp"
 import type { StaticImageData } from "next/image";
 import { LuGraduationCap } from "react-icons/lu";
 import React from "react";
@@ -25,15 +29,17 @@ export type ProjectData = {
 export const ProjectsData: readonly ProjectData[] = [
     {
         title: "SplitShift",
-        description: "Time and earnings tracker PWA for shift workers. Logs shifts, applies minimum-call and overtime rules, splits pay between TFN salary and ABN invoices, generates PDF invoices and gives admins CSV exports.",
-        tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Resend", "Vercel"],
+        description: "Timesheet and invoicing PWA for shift workers, with pay rules, TFN/ABN splits and PDF invoices. In weekly use by a real workforce.",
+        tags: ["Next.js", "TypeScript", "Supabase", "Vitest"],
+        imageUrl: splitShiftImg,
         githubUrl: "https://github.com/Hands-On-Labour/splitshift",
         liveUrl: "https://splitshift.vercel.app",
     },
     {
         title: "iPockio",
-        description: "Multi-tenant SaaS for financial data, built as a monorepo with a Next.js frontend, a Fastify API and background worker, separate Postgres databases for auth and tenant data, S3 presigned uploads and Docker-based local, staging and production environments.",
-        tags: ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "Docker", "Turborepo"],
+        description: "Personal finance SaaS with a Next.js frontend, Fastify API and separate auth and data databases in a TypeScript monorepo.",
+        tags: ["Next.js", "Fastify", "PostgreSQL", "Docker"],
+        imageUrl: ipockioImg,
     },
     {
         title: "Hands On HQ Redesign",
@@ -45,14 +51,16 @@ export const ProjectsData: readonly ProjectData[] = [
     },
     {
         title: "TradieOne",
-        description: "Job and client management app for tradespeople, with authentication, a dashboard, job scheduling and Stripe payments.",
-        tags: ["React", "TypeScript", "Vite", "TanStack Query", "Zustand", "Stripe", "Tailwind"],
+        description: "B2B SaaS for Australian trades businesses: jobs, clients, scheduling and Stripe subscription billing.",
+        tags: ["React", "TypeScript", "TanStack Query", "Stripe"],
+        imageUrl: tradieOneImg,
         githubUrl: "https://github.com/AlvaroFernandes/tradieone",
     },
     {
         title: "Job Hunt Tracker",
-        description: "Full-stack job application tracker with authentication, per-user data isolation via Row Level Security, status metrics, filters and search.",
-        tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel"],
+        description: "Job application tracker with per-user Row Level Security, next-step reminders, a kanban board and search.",
+        tags: ["Next.js", "Supabase", "PostgreSQL"],
+        imageUrl: jobHuntTrackerImg,
     },
 ];
 
