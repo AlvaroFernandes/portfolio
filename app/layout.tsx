@@ -12,10 +12,35 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://alvarofernandes.com";
+const title = "Alvaro Augusto Fernandes | Full Stack Developer";
+const description =
+  "Full stack developer in Sydney building and running production software with React, TypeScript and Node.js. Projects, experience and contact.";
+
 export const metadata: Metadata = {
-  title: "Alvaro | Personal Portfolio",
-  description: "Full-stack developer Alvaro Fernandes personal portfolio.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "Alvaro Augusto Fernandes",
+    title,
+    description,
+    locale: "en_AU",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: title }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og.png"],
+  },
 };
+
+// Runs before the page paints, so dark-mode visitors never see a light flash.
+const themeScript = `(function(){try{var t=localStorage.getItem("Theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})()`;
 
 export default function RootLayout({
   children,
@@ -23,7 +48,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="!scroll-smooth">
+    <html lang="en" className="!scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
         className={`${inter.className} dark:bg-gray-950 bg-white text-gray-950 dark:text-gray-50/90 relative pt-28 sm:pt-36`}
       >

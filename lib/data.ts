@@ -1,4 +1,4 @@
-import holDashboardImg from "@/public/holDashboard.png"
+import holDashboardImg from "@/public/holDashboard.webp"
 import splitShiftImg from "@/public/splitShift.webp"
 import ipockioImg from "@/public/ipockio.webp"
 import tradieOneImg from "@/public/tradieOne.webp"
