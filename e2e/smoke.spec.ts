@@ -82,6 +82,17 @@ test.describe("portfolio smoke test", () => {
     expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
   });
 
+  // Direct visits must work too (Apache serves folder/index.html, not x.html).
+  for (const slug of ["splitshift", "tradieone"]) {
+    test(`direct visit to /projects/${slug} loads`, async ({ request }) => {
+      for (const path of [`/projects/${slug}/`, `/projects/${slug}`]) {
+        const res = await request.get(path);
+        expect(res.status(), path).toBe(200);
+        expect(await res.text(), path).toContain("Case study");
+      }
+    });
+  }
+
   for (const slug of ["splitshift", "tradieone"]) {
     test(`case study /projects/${slug} works`, async ({ page }) => {
       const errors: string[] = [];
@@ -90,7 +101,7 @@ test.describe("portfolio smoke test", () => {
       await page.goto("/");
       const projects = page.locator("#projects");
       await projects.scrollIntoViewIfNeeded();
-      await projects.locator(`a[href="/projects/${slug}"]`).click();
+      await projects.locator(`a[href="/projects/${slug}/"]`).click();
       await expect(page).toHaveURL(new RegExp(`/projects/${slug}/?$`));
       await expect(page.locator("h1")).toBeVisible();
       await expect(page).toHaveTitle(/case study/);
