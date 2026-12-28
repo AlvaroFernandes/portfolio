@@ -30,23 +30,32 @@ const Skills = () => {
       id="stack"
     >
       <SectionHeading>My stack</SectionHeading>
-      <ul className="flex flex-wrap justify-center gap-2 text-lg text-gray-950 dark:text-white">
-        {skillsData.map((skill, index) => (
-          <motion.li
-            key={index}
-            className="bg-gray-50 dark:bg-white/10 dark:text-white/80 border border-black/[0.1]  rounded-xl px-3 py-3 "
-            variants={fadeInAnimationVariants}
-            initial="initial"
-            whileInView="animate"
-            viewport={{
-              once: true,
-            }}
-            custom={index}
-          >
-            {skill}
-          </motion.li>
+      <div className="flex flex-col gap-8">
+        {skillsData.map((group) => (
+          <div key={group.category}>
+            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-white/60">
+              {group.category}
+            </h3>
+            <ul className="flex flex-wrap justify-center gap-2 text-lg text-gray-950 dark:text-white">
+              {group.skills.map((skill, index) => (
+                <motion.li
+                  key={skill}
+                  className="bg-gray-50 dark:bg-white/10 dark:text-white/80 border border-black/[0.1] rounded-xl px-3 py-3"
+                  variants={fadeInAnimationVariants}
+                  initial="initial"
+                  whileInView="animate"
+                  viewport={{
+                    once: true,
+                  }}
+                  custom={index}
+                >
+                  {skill}
+                </motion.li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </section>
   );
 };
