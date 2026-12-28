@@ -20,28 +20,25 @@ const About = () => {
       <SectionHeading>About Me</SectionHeading>
       <p className="mb-3">
         I&apos;m <span className="font-medium">Alvaro Augusto Fernandes</span>,
-        a skilled <span className="font-medium">Full Stack Developer</span> with
-        a strong focus on front-end development. I&apos;ve built clean,
-        responsive, and engaging user interfaces using technologies like{" "}
-        <span className="font-semibold text-red-700">
-          HTML, CSS, JavaScript, React, and Next.js
-        </span>
-        , while also leveraging back-end expertise in{" "}
-        <span className="font-semibold text-red-700">
-          Node.js, PHP, and .NET
-        </span>{" "}
-        to deliver end-to-end solutions. I hold a Bachelor&apos;s degree in
-        Digital Design and a Master&apos;s in Business and Project Management,
-        along with a Full Stack Developer Certificate from the University of
-        Sydney and additional certifications in UML and SQL.
+        a <span className="font-medium">Full Stack Developer</span> building
+        and running production software with{" "}
+        <span className="font-semibold text-red-700">React, TypeScript and Node.js</span>. I
+        currently develop client projects at{" "}
+        <span className="font-medium">Juuce Interactive</span>, and I design,
+        build and operate my own products end to end, including{" "}
+        <span className="font-semibold text-red-700">SplitShift</span>, a timesheet and
+        invoicing platform used weekly by a real workforce, and{" "}
+        <span className="font-semibold text-red-700">TradieOne</span>, a B2B SaaS for trades
+        businesses.
       </p>
       <p>
-        Throughout my career, I&apos;ve led the redesign of key interfaces,
-        optimized codebases, and collaborated with cross-functional teams to
-        enhance user engagement and streamline project timelines. My experience
-        spans freelance projects and corporate roles, where I&apos;ve adapted
-        quickly to evolving requirements and implemented new technologies to
-        drive continuous improvement and deliver high-quality solutions.
+        I&apos;m comfortable across frontend, backend, data and deployment, and
+        AI-assisted development with{" "}
+        <span className="font-semibold text-red-700">Claude Code</span> is part of my daily
+        practice. I bring more than a decade of development experience across
+        Australia and Brazil, a Bachelor&apos;s in Digital Design, an MBA in
+        Project Management and a Full Stack Developer Certificate from the
+        University of Sydney.
       </p>
     </motion.section>
   );

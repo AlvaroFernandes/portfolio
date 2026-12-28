@@ -65,32 +65,12 @@ export const ProjectsData: readonly ProjectData[] = [
 ];
 
 export const skillsData = [
-    "REACT",
-    "NEXT.JS",
-    "NodeJS",
-    "HTML",
-    "CSS", 
-    "JavaScript",
-    "Salesforce",
-    "SAP",
-    "Python",
-    ".Net",
-    "Express",
-    "PHP",
-    "Power Query",
-    "Excel",
-    "MongoDB",
-    "Prisma",
-    "PostgreSQL",
-    "Supabase",
-    "Docker",
-    "TypeScript",
-    "Git",
-    "Redux",
-    "Tailwind",
-    "Bootstrap",
-    "Material UI",
-    "Framer Motion"
+    { category: "Frontend", skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "TanStack Query", "Zustand", "shadcn/ui", "Vue.js"] },
+    { category: "Backend", skills: ["Node.js", "Fastify", "Express", "REST APIs", "PHP (Laravel)", "Python"] },
+    { category: "Data", skills: ["PostgreSQL", "Supabase", "MySQL", "MongoDB", "Prisma"] },
+    { category: "Cloud & delivery", skills: ["AWS", "Azure App Service", "Docker", "GitHub Actions", "Git"] },
+    { category: "Integrations", skills: ["Stripe", "Shopify", "WordPress", "Zod"] },
+    { category: "Testing & tooling", skills: ["Vitest", "Testing Library", "ESLint", "Claude Code"] },
 ] as const
 
 export const experienceData = [
