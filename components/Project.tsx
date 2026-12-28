@@ -76,6 +76,14 @@ const Project = ({
           </ul>
         </div>
         {imageUrl && (
+          <Image
+            src={imageUrl}
+            alt=""
+            aria-hidden="true"
+            className="sm:hidden mx-5 mb-5 w-[calc(100%-2.5rem)] rounded-lg shadow-lg"
+          />
+        )}
+        {imageUrl && (
         <Image
           src={imageUrl}
           alt={title}

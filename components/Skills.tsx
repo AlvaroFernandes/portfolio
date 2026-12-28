@@ -36,11 +36,11 @@ const Skills = () => {
             <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-white/60">
               {group.category}
             </h3>
-            <ul className="flex flex-wrap justify-center gap-2 text-lg text-gray-950 dark:text-white">
+            <ul className="flex flex-wrap justify-center gap-2 text-sm sm:text-lg text-gray-950 dark:text-white">
               {group.skills.map((skill, index) => (
                 <motion.li
                   key={skill}
-                  className="bg-gray-50 dark:bg-white/10 dark:text-white/80 border border-black/[0.1] rounded-xl px-3 py-3"
+                  className="bg-gray-50 dark:bg-white/10 dark:text-white/80 border border-black/[0.1] rounded-xl px-3 py-2 sm:py-3"
                   variants={fadeInAnimationVariants}
                   initial="initial"
                   whileInView="animate"

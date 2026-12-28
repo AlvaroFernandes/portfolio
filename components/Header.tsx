@@ -32,7 +32,7 @@ const Header = () => {
               <Link
                 href={item.hash}
                 className={clsx(
-                  "flex w-full items-center justify-center px-3 py-3 hover:text-red-700 dark:hover:text-red-400 transition",
+                  "relative flex w-full items-center justify-center px-2.5 py-1.5 sm:px-3 sm:py-3 hover:text-red-700 dark:hover:text-red-400 transition",
                   activeSection === item.name
                     ? "text-red-800 dark:text-red-400"
                     : "text-gray-950 dark:text-white"
@@ -45,7 +45,7 @@ const Header = () => {
                 {item.name}
                 {item.name === activeSection && (
                   <motion.span
-                    className="bg-gray-400 dark:bg-gray-800 rounded-full absolute inset-0 -z-10"
+                    className="bg-white/70 dark:bg-gray-800 rounded-full absolute inset-0 -z-10"
                     layoutId="activeSection"
                     transition={{
                       type: "spring",
