@@ -54,14 +54,14 @@ const Intro = () => {
         experiences.
       </motion.h1>
       <motion.div
-        className="flex flex-col sm:flex-row items-center justify-center gap-4 px-4 text-lg font-medium"
+        className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 px-4 text-base sm:text-lg font-medium"
         initial={{ opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", duration: 1, delay: 0.5 }}
       >
         <Link
           href="#contact"
-          className="group text-white bg-red-500 dark:bg-red-800 px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-red-700 dark:hover:bg-red-950 active:scale-105 transition"
+          className="group text-white bg-red-500 dark:bg-red-800 px-5 sm:px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-red-700 dark:hover:bg-red-950 active:scale-105 transition"
           onClick={() => {
             setActiveSection("Contact");
             setTimeOfLastClick(Date.now());
@@ -73,29 +73,31 @@ const Intro = () => {
         <a
           href="Alvaro_resume.pdf"
           download
-          className="group bg-gray-200 dark:bg-white text-gray-700 dark:text-black px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-gray-100 active:scale-105 transition cursor-pointer border border-white/10"
+          className="group bg-gray-200 dark:bg-white text-gray-700 dark:text-black px-5 sm:px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-gray-100 active:scale-105 transition cursor-pointer border border-white/10"
         >
           Download CV
           <HiDownload className="opacity-70" />
         </a>
-        <a
-          href="https://www.linkedin.com/in/alvaroafernandes/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn profile"
-          className="bg-gray-200 dark:bg-white dark:text-black text-gray-700 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:bg-gray-100 active:scale-105 transition cursor-pointer border border-white/10"
-        >
-          <BsLinkedin className="opacity-70" />
-        </a>
-        <a
-          href="https://github.com/AlvaroFernandes"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub profile"
-          className="bg-gray-200 dark:bg-white dark:text-black text-gray-700 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:bg-gray-100 active:scale-105 transition cursor-pointer border border-white/10"
-        >
-          <BsGithub className="opacity-70" />
-        </a>
+        <div className="flex gap-3 sm:gap-4">
+          <a
+            href="https://www.linkedin.com/in/alvaroafernandes/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+            className="bg-gray-200 dark:bg-white dark:text-black text-gray-700 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:bg-gray-100 active:scale-105 transition cursor-pointer border border-white/10"
+          >
+            <BsLinkedin className="opacity-70" />
+          </a>
+          <a
+            href="https://github.com/AlvaroFernandes"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            className="bg-gray-200 dark:bg-white dark:text-black text-gray-700 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:bg-gray-100 active:scale-105 transition cursor-pointer border border-white/10"
+          >
+            <BsGithub className="opacity-70" />
+          </a>
+        </div>
       </motion.div>
     </section>
   );

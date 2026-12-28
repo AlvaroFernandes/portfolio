@@ -48,7 +48,7 @@ const Experience = () => {
                 color: theme === "light" ? "white" : "#9ca3af",
               }}
             >
-              <h3 className="font-semibold capitalize">{item.title}</h3>
+              <h3 className="font-semibold">{item.title}</h3>
               <p className="font-normal !mt-0">{item.institution}</p>
               <p className="font-normal !mt-0">{item.location}</p>
               <p className="!mt-1 !font-normal text-gray-700 dark:text-white/75">
