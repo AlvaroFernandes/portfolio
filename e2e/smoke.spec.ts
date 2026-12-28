@@ -144,6 +144,14 @@ test.describe("portfolio smoke test", () => {
   });
 });
 
+test("menu highlights the section on screen", async ({ page, isMobile }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  for (const [id, label] of [["about", "About"], ["projects", "Projects"], ["stack", "Stack"], ["experience", "Experience"], ["contact", "Contact"], ["home", "Home"]]) {
+    await page.evaluate((i) => document.getElementById(i)!.scrollIntoView({ block: "start" }), id);
+    await expect(page.locator("header a.text-red-800"), `${id} (${isMobile ? "mobile" : "desktop"})`).toHaveText(label);
+  }
+});
+
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
