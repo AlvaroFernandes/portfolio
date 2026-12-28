@@ -81,14 +81,18 @@ const Intro = () => {
         <a
           href="https://www.linkedin.com/in/alvaroafernandes/"
           target="_blank"
-          className="bg-gray-200 dark:bg-white dark:text-black text-gray-700 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:bg-gray-95000 active:scale-105 transition cursor-pointer border border-white/10"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
+          className="bg-gray-200 dark:bg-white dark:text-black text-gray-700 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:bg-gray-100 active:scale-105 transition cursor-pointer border border-white/10"
         >
           <BsLinkedin className="opacity-70" />
         </a>
         <a
           href="https://github.com/AlvaroFernandes"
           target="_blank"
-          className="bg-gray-200 dark:bg-white dark:text-black text-gray-700 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:bg-gray-95000 active:scale-105 transition cursor-pointer border border-white/10"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+          className="bg-gray-200 dark:bg-white dark:text-black text-gray-700 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:bg-gray-100 active:scale-105 transition cursor-pointer border border-white/10"
         >
           <BsGithub className="opacity-70" />
         </a>

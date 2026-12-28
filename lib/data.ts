@@ -1,6 +1,5 @@
-import focusCleaningImg from "@/public/focusCleaning.png"
-import codeQuizImg from "@/public/codeQuiz.png"
-import frInformaticaImg from "@/public/frInformatica.png"
+import holDashboardImg from "@/public/holDashboard.png"
+import type { StaticImageData } from "next/image";
 import { LuGraduationCap } from "react-icons/lu";
 import React from "react";
 import { CgWorkAlt } from "react-icons/cg";
@@ -14,33 +13,48 @@ export const NavigationData = [
     {name:"Contact", hash:"#contact"}
 ] as const;
 
-export const ProjectsData = [
-    {
-        title: "Focus Cleaning",
-        description:"I developed and maintained the Focus Cleaning Sydney website, ensuring optimal performance, responsive design, and an improved user experience.",
-        tags: ['React', 'Bootstrap'],
-        imageUrl: focusCleaningImg
-    },
-   
-    {
-        title: 'Game Network',
-        description:"",
-        tags: ['React','Express','Material Ui', 'MongoDB' ],
-        imageUrl: ""
-    },
+export type ProjectData = {
+    title: string;
+    description: string;
+    tags: readonly string[];
+    imageUrl?: StaticImageData;
+    githubUrl?: string;
+    liveUrl?: string;
+};
 
+export const ProjectsData: readonly ProjectData[] = [
     {
-        title: 'Code Quiz',
-        description:"I created a timed quiz with JavaScript fundamentals that stores high scores.",
-        tags: ['JavaScript', 'Bootstrap' ],
-        imageUrl: codeQuizImg
-    }, {
-        title: "FR Informatica",
-        description:"The first website I developed over 15 years ago, frinformatica.com.br, showcased my web development skills.",
-        tags: ["HTML", "CSS", "JavaScript", "JQuery"],
-        imageUrl: frInformaticaImg
+        title: "SplitShift",
+        description: "Time and earnings tracker PWA for shift workers. Logs shifts, applies minimum-call and overtime rules, splits pay between TFN salary and ABN invoices, generates PDF invoices and gives admins CSV exports.",
+        tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Resend", "Vercel"],
+        githubUrl: "https://github.com/Hands-On-Labour/splitshift",
+        liveUrl: "https://splitshift.vercel.app",
     },
-] as const
+    {
+        title: "iPockio",
+        description: "Multi-tenant SaaS for financial data, built as a monorepo with a Next.js frontend, a Fastify API and background worker, separate Postgres databases for auth and tenant data, S3 presigned uploads and Docker-based local, staging and production environments.",
+        tags: ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "Docker", "Turborepo"],
+    },
+    {
+        title: "Hands On HQ Redesign",
+        description: "Redesigned a labour-hire operations dashboard, consolidating ~45 tabs into 10 focused pages with a shared design system.",
+        tags: ["HTML", "CSS", "JavaScript"],
+        imageUrl: holDashboardImg,
+        githubUrl: "https://github.com/AlvaroFernandes/hol-hq-dashboard",
+        liveUrl: "https://alvarofernandes.github.io/hol-hq-dashboard/",
+    },
+    {
+        title: "TradieOne",
+        description: "Job and client management app for tradespeople, with authentication, a dashboard, job scheduling and Stripe payments.",
+        tags: ["React", "TypeScript", "Vite", "TanStack Query", "Zustand", "Stripe", "Tailwind"],
+        githubUrl: "https://github.com/AlvaroFernandes/tradieone",
+    },
+    {
+        title: "Job Hunt Tracker",
+        description: "Full-stack job application tracker with authentication, per-user data isolation via Row Level Security, status metrics, filters and search.",
+        tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel"],
+    },
+];
 
 export const skillsData = [
     "REACT",
@@ -59,13 +73,16 @@ export const skillsData = [
     "Excel",
     "MongoDB",
     "Prisma",
+    "PostgreSQL",
+    "Supabase",
+    "Docker",
     "TypeScript",
     "Git",
     "Redux",
     "Tailwind",
     "Bootstrap",
     "Material UI",
-    "Franer Motion"
+    "Framer Motion"
 ] as const
 
 export const experienceData = [
@@ -99,7 +116,7 @@ export const experienceData = [
         location: "Sao Paulo - Brazil",
         description: "Maintained and developed e-commerce portals, addressing logistical challenges and enhancing user experience.",
         icon: React.createElement(CgWorkAlt),
-        data: '2011 - 20011'
+        data: '2011 - 2011'
     },
        {
         title:"Front-End developer",
@@ -144,7 +161,7 @@ export const experienceData = [
     },
     {
         title:"Full-Stack BootCamp",
-        institution: "The university of Sydney",
+        institution: "The University of Sydney",
         location: "Sydney - Australia",
         description: "Completed a comprehensive Full Stack Developer program, gaining advanced skills in front-end and back-end technologies.",
         icon: React.createElement(LuGraduationCap),
