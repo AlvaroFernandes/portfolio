@@ -23,10 +23,11 @@ jobs:
 
       - run: npm ci
       - run: npm run lint
-      - run: npx tsc --noEmit
       - run: npm run build
         env:
           NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.NEXT_PUBLIC_CONTACT_ENDPOINT }}
+      # After the build, which generates next-env.d.ts (git-ignored)
+      - run: npx tsc --noEmit
 
       - uses: actions/upload-artifact@v4
         with:
