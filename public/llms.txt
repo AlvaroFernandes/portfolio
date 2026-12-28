@@ -1,0 +1,13 @@
+# Alvaro Augusto Fernandes
+
+> Full Stack Developer in Sydney, Australia, building and running production software with React, TypeScript and Node.js.
+
+## About
+- [Portfolio home](https://alvarofernandes.com/): about, projects, stack, experience and contact form
+- [CV (PDF)](https://alvarofernandes.com/Alvaro_resume.pdf)
+- [LinkedIn](https://www.linkedin.com/in/alvaroafernandes/)
+- [GitHub](https://github.com/AlvaroFernandes)
+
+## Case studies
+- [SplitShift](https://alvarofernandes.com/projects/splitshift/): timesheet and invoicing platform for shift workers, in weekly use at Hands On (Next.js, Supabase, PostgreSQL)
+- [TradieOne](https://alvarofernandes.com/projects/tradieone/): B2B SaaS for Australian trades businesses (React, TypeScript, TanStack Query, Stripe, Azure)
