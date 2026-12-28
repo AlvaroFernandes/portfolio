@@ -1,0 +1,84 @@
+import { expect, test } from "@playwright/test";
+
+const sections = ["home", "about", "projects", "stack", "experience", "contact"];
+
+test.describe("portfolio smoke test", () => {
+  test("page loads with the right title and no errors", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+
+    const res = await page.goto("/", { waitUntil: "networkidle" });
+    expect(res?.status()).toBe(200);
+    await expect(page).toHaveTitle(/Alvaro Augusto Fernandes/);
+    await expect(page.locator("h1")).toContainText("Full Stack Developer");
+    expect(errors, errors.join("\n")).toEqual([]);
+  });
+
+  test("every section renders", async ({ page }) => {
+    await page.goto("/");
+    for (const id of sections) {
+      const section = page.locator(`#${id}`);
+      await section.scrollIntoViewIfNeeded();
+      await expect(section, `#${id}`).toBeVisible();
+    }
+  });
+
+  test("project cards show their images", async ({ page }) => {
+    await page.goto("/");
+    const projects = page.locator("#projects");
+    await projects.scrollIntoViewIfNeeded();
+    expect(await projects.locator("h3").count()).toBeGreaterThanOrEqual(3);
+
+    // Every project image that is displayed must actually have loaded.
+    const images = projects.locator("img:visible");
+    const count = await images.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < count; i++) {
+      const img = images.nth(i);
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+        .toBe(true);
+    }
+  });
+
+  test("CV download link serves a PDF", async ({ page, request }) => {
+    await page.goto("/");
+    const href = await page.getByRole("link", { name: /Download CV/ }).getAttribute("href");
+    expect(href).toBeTruthy();
+    const res = await request.get(new URL(href!, page.url()).toString());
+    expect(res.status()).toBe(200);
+    expect((await res.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  });
+
+  test("contact form is ready to send", async ({ page }) => {
+    await page.goto("/");
+    const contact = page.locator("#contact");
+    await contact.scrollIntoViewIfNeeded();
+    await expect(contact.locator('input[name="senderEmail"]')).toBeVisible();
+    await expect(contact.locator('textarea[name="message"]')).toBeVisible();
+    await expect(contact.getByRole("button", { name: /Submit/ })).toBeEnabled();
+  });
+
+  test("SEO and social tags are present", async ({ page, request }) => {
+    await page.goto("/");
+    const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
+    expect(ogImage).toMatch(/\/og\.png$/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.+/);
+    for (const path of ["/og.png", "/robots.txt", "/sitemap.xml"]) {
+      expect((await request.get(path)).status(), path).toBe(200);
+    }
+  });
+
+  test("nothing overflows the screen sideways", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+  });
+});
