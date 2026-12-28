@@ -94,25 +94,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-
-      # Same smoke tests, against the live site.
-      - name: Smoke test alvarofernandes.com
-        run: npx playwright test
+      # Plain HTTP checks: Hostinger's CDN stalls headless browsers coming from
+      # GitHub's runners, so the full Playwright suite runs on the build instead.
+      - name: Check alvarofernandes.com
+        run: ./scripts/check-live.sh
         env:
           BASE_URL: https://alvarofernandes.com
-
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: playwright-report-live
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 7
