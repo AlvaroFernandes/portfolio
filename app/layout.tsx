@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import ThemeSwitch from "@/components/ThemeSwitch";
 import ThemeContexProvider from "@/context/ThemeContext";
 import MotionProvider from "@/components/MotionProvider";
+import Analytics from "@/components/Analytics";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -92,6 +93,7 @@ export default function RootLayout({
           <ThemeSwitch />
         </ThemeContexProvider>
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );

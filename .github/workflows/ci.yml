@@ -26,6 +26,7 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.NEXT_PUBLIC_CONTACT_ENDPOINT }}
+          NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.NEXT_PUBLIC_UMAMI_WEBSITE_ID }}
       # After the build, which generates next-env.d.ts (git-ignored)
       - run: npx tsc --noEmit
 

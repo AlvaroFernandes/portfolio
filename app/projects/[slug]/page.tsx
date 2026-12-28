@@ -80,6 +80,8 @@ export default async function CaseStudyPage({ params }: Props) {
             {study.liveUrl && (
               <a
                 href={study.liveUrl}
+                data-umami-event="Open project live site"
+                data-umami-event-project={study.title}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-red-500 px-5 py-2.5 text-white transition hover:bg-red-700 dark:bg-red-800 dark:hover:bg-red-950"
@@ -90,6 +92,8 @@ export default async function CaseStudyPage({ params }: Props) {
             {study.githubUrl && (
               <a
                 href={study.githubUrl}
+                data-umami-event="Open project code"
+                data-umami-event-project={study.title}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-gray-200 px-5 py-2.5 text-gray-800 transition hover:bg-gray-300 dark:bg-white dark:text-black"
@@ -154,6 +158,8 @@ export default async function CaseStudyPage({ params }: Props) {
         </Link>
         <Link
           href="/#contact"
+          data-umami-event="Case study get in touch"
+          data-umami-event-project={study.title}
           className="rounded-full bg-red-500 px-6 py-3 font-medium text-white transition hover:bg-red-700 dark:bg-red-800 dark:hover:bg-red-950"
         >
           Get in touch

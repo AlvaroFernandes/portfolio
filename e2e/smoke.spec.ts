@@ -2,6 +2,13 @@ import { expect, test } from "@playwright/test";
 
 const sections = ["home", "about", "projects", "stack", "experience", "contact"];
 
+// Never call the real analytics service from tests: serve an empty script instead.
+test.beforeEach(async ({ page }) => {
+  await page.route("https://cloud.umami.is/**", (route) =>
+    route.fulfill({ status: 200, contentType: "text/javascript", body: "" })
+  );
+});
+
 test.describe("portfolio smoke test", () => {
   test("page loads with the right title and no errors", async ({ page }) => {
     const errors: string[] = [];
@@ -147,6 +154,23 @@ test.describe("reduced motion", () => {
     await expect(card).toBeVisible();
     const animation = await card.evaluate((el) => getComputedStyle(el).animationName);
     expect(animation).toBe("none");
+  });
+
+});
+
+test.describe("analytics", () => {
+  test("analytics script, when enabled, only counts the real domain", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const script = page.locator('script[src="https://cloud.umami.is/script.js"]');
+    test.skip((await script.count()) === 0, "built without NEXT_PUBLIC_UMAMI_WEBSITE_ID");
+    await expect(script).toHaveAttribute("data-website-id", /^[0-9a-f-]{36}$/);
+    await expect(script).toHaveAttribute("data-domains", "alvarofernandes.com");
+  });
+
+  test("key links are tagged for analytics", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: /Download CV/ })).toHaveAttribute("data-umami-event", "Download CV");
+    await expect(page.locator('#projects a[data-umami-event="Open case study"]')).toHaveCount(2);
   });
 });
 

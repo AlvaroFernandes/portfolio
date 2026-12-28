@@ -7,6 +7,7 @@ import SectionHeading from "./SectionHeading";
 import { motion } from "framer-motion";
 import SubmitButton from "@/components/SubmitButton";
 import toast from "react-hot-toast";
+import { trackEvent } from "@/lib/analytics";
 
 const contactEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
 
@@ -54,6 +55,7 @@ const Contact = () => {
 
       form.reset();
       toast.success("Email sent successfully!");
+      trackEvent("Contact form sent");
     } catch {
       toast.error("Could not send your message. Please try again.");
     } finally {

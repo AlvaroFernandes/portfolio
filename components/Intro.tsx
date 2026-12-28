@@ -71,8 +71,9 @@ const Intro = () => {
           <BsArrowRight className="opacity-70 group-hover:translate-x-1 transition" />
         </Link>
         <a
-          href="Alvaro_resume.pdf"
+          href="/Alvaro_resume.pdf"
           download
+          data-umami-event="Download CV"
           className="group bg-gray-200 dark:bg-white text-gray-700 dark:text-black px-5 sm:px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-gray-100 active:scale-105 transition cursor-pointer border border-white/10"
         >
           Download CV
@@ -84,6 +85,7 @@ const Intro = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn profile"
+            data-umami-event="Open LinkedIn"
             className="bg-gray-200 dark:bg-white dark:text-black text-gray-700 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:bg-gray-100 active:scale-105 transition cursor-pointer border border-white/10"
           >
             <BsLinkedin className="opacity-70" />
@@ -93,6 +95,7 @@ const Intro = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
+            data-umami-event="Open GitHub"
             className="bg-gray-200 dark:bg-white dark:text-black text-gray-700 p-4 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:bg-gray-100 active:scale-105 transition cursor-pointer border border-white/10"
           >
             <BsGithub className="opacity-70" />
