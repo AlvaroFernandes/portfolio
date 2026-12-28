@@ -29,6 +29,22 @@ jobs:
       # After the build, which generates next-env.d.ts (git-ignored)
       - run: npx tsc --noEmit
 
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      # Smoke-test the built site (served locally from out/) before it can deploy.
+      - name: Smoke test the build
+        run: npx playwright test
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report-build
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
       - uses: actions/upload-artifact@v7
         with:
           name: site
@@ -71,3 +87,32 @@ jobs:
 
       - name: Smoke test
         run: curl -fsS -o /dev/null https://alvarofernandes.com
+
+  verify-live:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      # Same smoke tests, against the live site.
+      - name: Smoke test alvarofernandes.com
+        run: npx playwright test
+        env:
+          BASE_URL: https://alvarofernandes.com
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report-live
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
