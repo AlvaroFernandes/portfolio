@@ -119,4 +119,34 @@ test.describe("portfolio smoke test", () => {
       expect(errors, errors.join("\n")).toEqual([]);
     });
   }
+
+  test("unknown URLs show the custom 404 page", async ({ page }) => {
+    const res = await page.goto("/this-page-does-not-exist/");
+    expect(res?.status()).toBe(404);
+    await expect(page.locator("h1")).toHaveText("Page not found");
+    await page.getByRole("link", { name: "Go to the home page" }).click();
+    await expect(page.locator("#home")).toBeVisible();
+  });
+
+  test("structured data describes the person", async ({ page }) => {
+    await page.goto("/");
+    const json = await page.locator('script[type="application/ld+json"]').textContent();
+    const data = JSON.parse(json ?? "{}");
+    expect(data["@type"]).toBe("Person");
+    expect(data.name).toBe("Alvaro Augusto Fernandes");
+  });
 });
+
+test.describe("reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("timeline cards show without the bounce animation", async ({ page }) => {
+    await page.goto("/");
+    const card = page.locator("#experience .vertical-timeline-element-content").first();
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toBeVisible();
+    const animation = await card.evaluate((el) => getComputedStyle(el).animationName);
+    expect(animation).toBe("none");
+  });
+});
+

@@ -13,3 +13,14 @@ html.dark {
 .vertical-timeline-element-date {
     padding:1rem 1rem !important;
 }
+
+/* Reduced motion: show timeline cards straight away instead of bouncing them in. */
+@media (prefers-reduced-motion: reduce) {
+  .vertical-timeline--animate .vertical-timeline-element-icon.is-hidden,
+  .vertical-timeline--animate .vertical-timeline-element-content.is-hidden {
+    visibility: visible !important;
+  }
+  .vertical-timeline--animate .bounce-in {
+    animation: none !important;
+  }
+}

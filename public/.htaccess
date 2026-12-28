@@ -1,0 +1,18 @@
+# Managed in the portfolio repo (public/.htaccess) and deployed by CI.
+
+# Custom 404 page from the Next.js export
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # /_next/static gets its own .htaccess (scripts/postbuild.mjs) with year-long caching.
+  # Pages must update as soon as a deploy lands.
+  <FilesMatch "\.(html|txt)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>

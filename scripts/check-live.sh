@@ -34,6 +34,14 @@ check /robots.txt              200 "Sitemap:"
 check /sitemap.xml             200 "/projects/splitshift/"
 check /favicon.ico             200
 check /alvaro.webp             200
+check /llms.txt                200 "Alvaro Augusto Fernandes"
+check /this-page-does-not-exist/ 404 "Page not found"
+
+# Security headers from public/.htaccess
+HEADERS=$(curl -sSI --retry 3 --max-time 20 "$BASE/" 2>/dev/null | tr -d '\r')
+for h in "strict-transport-security" "x-content-type-options: nosniff" "referrer-policy"; do
+  if grep -qi "^$h" <<<"$HEADERS"; then echo "ok   header $h"; else echo "FAIL header $h missing"; FAILS=$((FAILS + 1)); fi
+done
 
 # The CV must be a real PDF, and every image/script the home page uses must load.
 CV=$(curl -sS --retry 3 --max-time 30 "$BASE/Alvaro_resume.pdf" 2>/dev/null | head -c 5)
