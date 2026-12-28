@@ -12,7 +12,7 @@ import { trackEvent } from "@/lib/analytics";
 const contactEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
 
 const Contact = () => {
-  const { ref } = useSectionInView("Contact", 0.5);
+  const { ref } = useSectionInView("Contact");
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {

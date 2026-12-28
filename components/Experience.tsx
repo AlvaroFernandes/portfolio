@@ -10,7 +10,7 @@ import { experienceData } from "@/lib/data";
 import { useTheme } from "@/context/ThemeContext";
 
 const Experience = () => {
-  const { ref } = useSectionInView("Experience", 0.2);
+  const { ref } = useSectionInView("Experience");
 
   const { theme } = useTheme();
   return (

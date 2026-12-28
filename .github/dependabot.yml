@@ -9,6 +9,14 @@ updates:
       # One PR for all minor and patch updates; CI builds and tests it.
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Majors blocked by the Next.js toolchain; remove a line once it supports the new major.
+      - dependency-name: typescript # typescript-eslint supports TypeScript <= 6.0
+        update-types: ["version-update:semver-major"]
+      - dependency-name: eslint # eslint-config-next plugins support ESLint <= 9
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node" # keep types in line with the Node version CI runs (22)
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
