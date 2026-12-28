@@ -46,7 +46,7 @@ const Project = ({
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
               {caseStudy && (
                 <Link
-                  href={`/projects/${caseStudy}`}
+                  href={`/projects/${caseStudy}/`}
                   className="flex items-center gap-1 text-red-800 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300 transition"
                 >
                   Case study <BsArrowRight />
