@@ -47,6 +47,8 @@ const Project = ({
               {caseStudy && (
                 <Link
                   href={`/projects/${caseStudy}/`}
+                  data-umami-event="Open case study"
+                  data-umami-event-project={title}
                   className="flex items-center gap-1 text-red-800 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300 transition"
                 >
                   Case study <BsArrowRight />
@@ -55,6 +57,8 @@ const Project = ({
               {githubUrl && (
                 <a
                   href={githubUrl}
+                  data-umami-event="Open project code"
+                  data-umami-event-project={title}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1 hover:text-red-700 dark:hover:text-red-400 transition"
@@ -65,6 +69,8 @@ const Project = ({
               {liveUrl && (
                 <a
                   href={liveUrl}
+                  data-umami-event="Open project live site"
+                  data-umami-event-project={title}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1 hover:text-red-700 dark:hover:text-red-400 transition"
