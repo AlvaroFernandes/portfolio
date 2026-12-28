@@ -1,6 +1,7 @@
 "use client";
 import type { ProjectData } from "@/lib/data";
-import { BsGithub, BsBoxArrowUpRight } from "react-icons/bs";
+import { BsArrowRight, BsGithub, BsBoxArrowUpRight } from "react-icons/bs";
+import Link from "next/link";
 import { useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import React, { useRef } from "react";
@@ -15,6 +16,7 @@ const Project = ({
   imageUrl,
   githubUrl,
   liveUrl,
+  caseStudy,
 }: ProjectProps) => {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -40,8 +42,16 @@ const Project = ({
           <p className="mt-2 leading-relaxed text-gray-700 dark:text-white/70">
             {description}
           </p>
-          {(githubUrl || liveUrl) && (
-            <div className="mt-3 flex gap-4 text-sm font-medium">
+          {(githubUrl || liveUrl || caseStudy) && (
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+              {caseStudy && (
+                <Link
+                  href={`/projects/${caseStudy}`}
+                  className="flex items-center gap-1 text-red-800 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300 transition"
+                >
+                  Case study <BsArrowRight />
+                </Link>
+              )}
               {githubUrl && (
                 <a
                   href={githubUrl}

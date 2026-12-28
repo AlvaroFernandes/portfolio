@@ -4,12 +4,15 @@ import React from "react";
 import { motion } from "framer-motion";
 import { NavigationData } from "@/lib/data";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { useActiveSectionContext } from "@/context/ActiveSectionContext";
 
 const Header = () => {
   const { activeSection, setActiveSection, setTimeOfLastClick } =
     useActiveSectionContext();
+  // On other pages (case studies) the links go back to the home page sections.
+  const onHome = usePathname() === "/";
 
   return (
     <header className="z-[999] relative">
@@ -30,10 +33,10 @@ const Header = () => {
               transition={{ type: "spring", stiffness: 125, duration: 1 }}
             >
               <Link
-                href={item.hash}
+                href={onHome ? item.hash : `/${item.hash}`}
                 className={clsx(
                   "relative flex w-full items-center justify-center px-2.5 py-1.5 sm:px-3 sm:py-3 hover:text-red-700 dark:hover:text-red-400 transition",
-                  activeSection === item.name
+                  onHome && activeSection === item.name
                     ? "text-red-800 dark:text-red-400"
                     : "text-gray-950 dark:text-white"
                 )}
@@ -43,7 +46,7 @@ const Header = () => {
                 }}
               >
                 {item.name}
-                {item.name === activeSection && (
+                {onHome && item.name === activeSection && (
                   <motion.span
                     className="bg-white/70 dark:bg-gray-800 rounded-full absolute inset-0 -z-10"
                     layoutId="activeSection"
